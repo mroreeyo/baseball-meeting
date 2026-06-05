@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: baseball-meeting-backend
+  profiles:
+    default: local
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: Asia/Seoul
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-binding-errors: never
+    include-message: never
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  websocket:
+    allowed-origins: ${WS_ALLOWED_ORIGINS:}
+  jwt:
+    secret: ${JWT_SECRET:}
+    access-token-expiration-ms: ${JWT_ACCESS_TOKEN_EXPIRATION_MS:3600000}
+    refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:1209600000}
+  ai:
+    prev-base-url: ${AI_PREV_BASE_URL:http://localhost:5000}
+    realtime-base-url: ${AI_REALTIME_BASE_URL:http://localhost:5001}

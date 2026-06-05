@@ -1,0 +1,7 @@
+<타입>(<영역>): <한국어 변경 이유>
+
+Constraint: <외부 제약>
+Confidence: <low|medium|high>
+Scope-risk: <narrow|moderate|broad>
+Tested: <검증 내용>
+Not-tested: <검증 공백>
