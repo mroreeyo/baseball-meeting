@@ -1,9 +1,11 @@
+import { Link, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from './routes/ProtectedRoute';
 import './styles/app.css';
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
 const wsUrl = import.meta.env.VITE_WS_URL;
 
-export function App() {
+function Hero() {
   return (
     <main className="app-shell">
       <section className="hero-card">
@@ -23,7 +25,43 @@ export function App() {
             <dd>{wsUrl}</dd>
           </div>
         </dl>
+        <Link to="/app">보호된 앱으로 이동</Link>
       </section>
     </main>
+  );
+}
+
+function LoginPlaceholder() {
+  return (
+    <main className="app-shell">
+      <section className="hero-card">
+        <p className="eyebrow">Login required</p>
+        <h1>로그인이 필요합니다</h1>
+        <Link to="/">홈으로 돌아가기</Link>
+      </section>
+    </main>
+  );
+}
+
+function ProtectedHome() {
+  return (
+    <main className="app-shell">
+      <section className="hero-card">
+        <p className="eyebrow">Protected</p>
+        <h1>인증된 사용자 영역</h1>
+      </section>
+    </main>
+  );
+}
+
+export function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<Hero />} />
+      <Route path="/login" element={<LoginPlaceholder />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/app" element={<ProtectedHome />} />
+      </Route>
+    </Routes>
   );
 }

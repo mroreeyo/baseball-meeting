@@ -35,3 +35,6 @@ venv/
 
 # Logs
 *.log
+
+# Local OMX runtime state
+.omx/

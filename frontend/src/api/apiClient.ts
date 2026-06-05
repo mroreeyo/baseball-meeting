@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { logout } from '../lib/auth/logout';
 import { tokenStorage } from '../lib/auth/tokenStorage';
 
 const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
@@ -22,10 +23,9 @@ apiClient.interceptors.request.use((config) => {
 
 apiClient.interceptors.response.use(
   (response) => response,
-  (error) => {
+  async (error) => {
     if (error.response?.status === 401) {
-      tokenStorage.clearAuthTokens();
-      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+      await logout({ reason: 'unauthorized' });
     }
     return Promise.reject(error);
   },
